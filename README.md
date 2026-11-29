@@ -11,6 +11,8 @@
 
 > Analytics Capstone Project · Group 3
 
+**▶ [Open the live prototype](https://jenifa-03.github.io/Suhara-Travels-Operational-Analytics-Project/prototype/)**
+
 ![Decision Intelligence prototype](docs/screenshots/prototype_overview.png)
 
 ---
@@ -111,7 +113,7 @@ The prototype turns the engine's 90 service-date recommendations into a view a d
 - a ranked list of service-dates
 - for the selected service-date: the recommended action, **DO / DON'T** guidance, predicted values against historical averages, and the reasoning (*Why*).
 
-Open [`docs/prototype/index.html`](docs/prototype/index.html) in any browser. It is a single self-contained file with no server or install needed. All figures come directly from [`outputs/ai_recommendation_engine/Suhara_AI_Recommendations.csv`](outputs/ai_recommendation_engine/Suhara_AI_Recommendations.csv).
+**[▶ Open the live prototype](https://jenifa-03.github.io/Suhara-Travels-Operational-Analytics-Project/prototype/)**. You can also open [`docs/prototype/index.html`](docs/prototype/index.html) locally in any browser; it is a single self-contained file with no server or install needed. All figures come directly from [`outputs/ai_recommendation_engine/Suhara_AI_Recommendations.csv`](outputs/ai_recommendation_engine/Suhara_AI_Recommendations.csv).
 
 **Overview: all 90 service-dates**
 
