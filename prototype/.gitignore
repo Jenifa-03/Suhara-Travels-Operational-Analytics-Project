@@ -1,0 +1,11 @@
+.env
+data/outputs/
+data/decisions.json
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.venv/
+*.xlsx
+data/outputs_as_submitted/
+analysis_corrected/outputs/

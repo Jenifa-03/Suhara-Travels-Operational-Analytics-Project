@@ -8,12 +8,14 @@
 ![statsmodels](https://img.shields.io/badge/statsmodels-SARIMA%20%7C%20Holt--Winters-4B8BBE)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-F7931E?logo=scikitlearn&logoColor=white)
 ![Groq](https://img.shields.io/badge/LLM-Groq-F55036)
+![React](https://img.shields.io/badge/React%2019-TypeScript-61DAFB?logo=react&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
 
 > Analytics Capstone Project · Group 3
 
-**▶ [Open the live prototype](https://jenifa-03.github.io/Suhara-Travels-Operational-Analytics-Project/prototype/)**
+**▶ [Open the live prototype](https://jenifa-03.github.io/Suhara-Travels-Operational-Analytics-Project/prototype/)** (demo mode with synthetic data; the screenshots below show the app running on the real data)
 
-![Decision Intelligence prototype](docs/screenshots/prototype_overview.png)
+![Suhara Decision Intelligence: Command Center](docs/screenshots/app/01_command_center.png)
 
 ---
 
@@ -22,7 +24,7 @@
 1. [Business problem](#business-problem)
 2. [Key results at a glance](#key-results-at-a-glance)
 3. [Solution architecture](#solution-architecture)
-4. [Prototype: Decision Intelligence dashboard](#prototype-decision-intelligence-dashboard)
+4. [Prototype: Suhara Decision Intelligence app](#prototype-suhara-decision-intelligence-app)
 5. [Notebook walkthrough](#notebook-walkthrough)
    - [01 Data audit](#01--data-quality-audit)
    - [02 Standardisation](#02--data-standardisation)
@@ -91,7 +93,7 @@ flowchart LR
     G --> H
     H --> I[08 Decision Intelligence engine<br><i>diagnose → simulate → score → recommend</i>]
     I --> J[09 LLM layer – Groq<br><i>explainable narrative + consistency check</i>]
-    I --> K[[Prototype dashboard]]
+    I --> K[[Decision Intelligence app<br><i>FastAPI + React</i>]]
     J --> K
 ```
 
@@ -104,24 +106,94 @@ flowchart LR
 
 ---
 
-## Prototype: Decision Intelligence dashboard
+## Prototype: Suhara Decision Intelligence app
 
-The prototype turns the engine's 90 service-date recommendations into a view a depot or revenue manager can act on. It shows:
+The notebooks' outputs feed a full-stack **management command center**. It is not a customer-data viewer and never touches the booking system. A manager uses it to see where to focus, why, and what each action is likely to change. The source code is in [`prototype/`](prototype).
 
-- headline KPIs
-- filters by service, priority and diagnosis
-- a ranked list of service-dates
-- for the selected service-date: the recommended action, **DO / DON'T** guidance, predicted values against historical averages, and the reasoning (*Why*).
+**[▶ Open the live prototype](https://jenifa-03.github.io/Suhara-Travels-Operational-Analytics-Project/prototype/)**
 
-**[▶ Open the live prototype](https://jenifa-03.github.io/Suhara-Travels-Operational-Analytics-Project/prototype/)**. You can also open [`docs/prototype/index.html`](docs/prototype/index.html) locally in any browser; it is a single self-contained file with no server or install needed. All figures come directly from [`outputs/ai_recommendation_engine/Suhara_AI_Recommendations.csv`](outputs/ai_recommendation_engine/Suhara_AI_Recommendations.csv).
+> The live link runs on GitHub Pages without a backend, so it opens in **DEMO MODE with synthetic routes** ("Demo Alpha", "Demo Beta", …). The screenshots below were taken from the app running locally in **LIVE ANALYTICS** mode on the real, aggregated project outputs.
 
-**Overview: all 90 service-dates**
+### How it is built
 
-![Prototype overview](docs/screenshots/prototype_overview.png)
+```
+notebooks (offline) → aggregated outputs → FastAPI (privacy allow-list) → React + ECharts
+                                            └─ recommendation provider: rules (default) | Groq | Anthropic
+```
 
-**Filtered to "Capacity Pressure": the engine advises capacity planning instead of promotions**
+| Layer | Technology | What it does |
+|---|---|---|
+| Frontend | React 19, TypeScript, Vite, ECharts | 12 lazy-loaded pages, typed API contract, evidence drawer, demo mode |
+| Backend | FastAPI, pandas, Pydantic | Read-only API over pre-computed outputs. No model training at start-up. |
+| Analytics rules | `backend/app/analytics/rules.py` | Direct port of notebooks 07/08: business-state thresholds, gap categories, diagnosis order, what-if simulation |
+| Recommendations | Rule engine, optional LLM | The notebook 08 output is the source of truth. An LLM only *explains*, with consistency and unsupported-number checks and a rule-based fallback. |
+| Privacy | `backend/app/privacy.py` | Column allow-list on ingestion and a scrub of every response that removes names, phones, PNRs and transaction IDs. Tests fail if any identifier leaks. |
 
-![Prototype – capacity pressure view](docs/screenshots/prototype_capacity_pressure.png)
+The app runs on the **corrected seat counts** from [`prototype/analysis_corrected/`](prototype/analysis_corrected). See [Limitations](#limitations--future-work).
+
+### Pages
+
+**Command Center:** where management should focus right now, with a route network of forecast demand and signals compared with normal.
+
+![Command Center](docs/screenshots/app/01_command_center.png)
+
+**AI Decision Center:** prioritised recommendations for each route and day. Each card shows the diagnosis, action, actionability and confidence, with buttons to view the evidence, run a what-if, or accept/dismiss the decision.
+
+![AI Decision Center](docs/screenshots/app/02_ai_decision_center.png)
+
+**What-if Simulator:** compares the base forecast with a scenario such as a targeted promotion, channel activation, cancellation intervention or capacity planning, or with custom assumptions.
+
+![What-if Simulator](docs/screenshots/app/03_what_if_simulator.png)
+
+**Business Diagnosis:** the ordered diagnosis rules and a live diagnosis flow for the selected route-day: signals → diagnosis → root cause → business implication.
+
+![Business Diagnosis](docs/screenshots/app/04_business_diagnosis.png)
+
+<details>
+<summary><b>More pages:</b> Route Intelligence, Demand, Capacity, Cancellations, Revenue, Model Lab, Data Quality, How it works</summary>
+
+**Route Intelligence**
+![Route Intelligence](docs/screenshots/app/05_route_intelligence.png)
+
+**Demand Intelligence:** historical vs forecast seat demand against each route's benchmark
+![Demand Intelligence](docs/screenshots/app/06_demand_intelligence.png)
+
+**Capacity & Occupancy:** utilisation gauges and seat utilisation vs capacity
+![Capacity & Occupancy](docs/screenshots/app/07_capacity_occupancy.png)
+
+**Cancellations:** predicted cancellation risk vs the historical norm
+![Cancellations](docs/screenshots/app/08_cancellations.png)
+
+**Revenue:** forecast revenue vs each route's normal earnings
+![Revenue](docs/screenshots/app/09_revenue.png)
+
+**Model Lab:** which model won for each service and its validation metrics
+![Model Lab](docs/screenshots/app/10_model_lab.png)
+
+**Data Quality:** data checks and the seat-count correction applied in the app
+![Data Quality](docs/screenshots/app/11_data_quality.png)
+
+**How it works:** a step-by-step walkthrough of the pipeline
+![How it works](docs/screenshots/app/12_how_it_works.png)
+</details>
+
+### Run the app locally
+
+See [`prototype/README.md`](prototype/README.md) for full details. In short:
+
+```bash
+cd prototype
+python3 scripts/sync_outputs.py /path/to/notebook/outputs   # copies only aggregated, allow-listed columns
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r backend/requirements.txt
+python3 -m uvicorn app.main:app --app-dir backend --port 8000
+```
+
+```bash
+cd prototype/frontend && npm install && npm run dev        # http://localhost:5173
+```
+
+Without synced outputs, the app runs in demo mode on synthetic data.
 
 ---
 
@@ -269,7 +341,7 @@ Two **Random Forest regressors** predict the cancellation rate and the revenue. 
 
 ### 08 · Adaptive Decision Intelligence engine
 
-[`08_ai_recommendation_engine.ipynb`](notebooks/08_ai_recommendation_engine.ipynb) is the core of the prototype. For every service-date it runs these steps in order:
+[`08_ai_recommendation_engine.ipynb`](notebooks/08_ai_recommendation_engine.ipynb) is the core of the decision layer. For every service-date it runs these steps in order:
 
 1. **Benchmark:** compares the predictions with the route's historical averages to get gaps in demand, occupancy, cancellation and revenue.
 2. **Diagnose:** classifies the situation as *Capacity Pressure*, *Cancellation Leakage*, *Demand Weakness*, *Revenue Weakness*, *Mixed Signals* or *Healthy / Monitor*.
@@ -326,8 +398,14 @@ Two **Random Forest regressors** predict the cancellation rate and the revenue. 
 ├── analysis_ready/
 │   └── Active_Seat_Demand_Analysis.xlsx
 ├── docs/
-│   ├── prototype/index.html        # Decision Intelligence dashboard prototype
+│   ├── prototype/                  # static GitHub Pages build of the app (demo mode)
 │   └── screenshots/                # code, output and EDA screenshots used here
+├── prototype/                      # Suhara Decision Intelligence web app
+│   ├── backend/                    # FastAPI API, rules engine, privacy layer, tests
+│   ├── frontend/                   # React + TypeScript + ECharts UI
+│   ├── analysis_corrected/         # re-run of notebooks 03–08 with the seat-count fix
+│   ├── scripts/                    # output sync and demo-data generation
+│   └── docs/                       # architecture, API, model and privacy docs
 ├── requirements.txt
 └── README.md
 ```
@@ -348,7 +426,7 @@ Two **Random Forest regressors** predict the cancellation rate and the revenue. 
    export GROQ_API_KEY="your-key-here"
    ```
    The model can be overridden with `GROQ_MODEL`.
-6. **View the prototype** by opening `docs/prototype/index.html` in a browser.
+6. **Run the prototype app.** See [Run the app locally](#run-the-app-locally).
 
 ---
 
@@ -367,11 +445,16 @@ The `.gitignore` keeps these files out of the repository. Every output and chart
 
 ## Limitations & future work
 
+- **Seat-count correction.** The raw `Seat Numbers` field ends with a descriptor such as `2 seats`. The notebooks as submitted counted that number as one extra seat per booking, giving 55,091 seats (2.46 per booking) instead of **32,672 (1.46)**.
+  - **Affected:** seat-based results (demand, capacity, occupancy, diagnoses). Booking, revenue and cancellation figures are unaffected.
+  - **Corrected re-run:** [`prototype/analysis_corrected/`](prototype/analysis_corrected) re-runs notebooks 03–08 with the fix, and the app uses those corrected results.
+  - **Corrected figures:** WMAPE 31.2% / 32.8% / 21.6% (same models selected) and 0 trips over capacity.
+  - **Notebooks here:** they are kept as submitted, so their seat figures are the uncorrected ones.
 - **Forecast coverage.** Only 3 of 6 services had enough continuous history (≥95% of dates) to forecast reliably. The outbound Chennai services need more data.
 - **Forecast accuracy.** WMAPE is 22–33%. Daily seat demand on a single route is noisy, so adding holiday/festival calendars and fare as an input could improve it.
 - **Scenario effects are assumptions.** The what-if uplifts in notebook 08 are business assumptions, not causal estimates. A/B testing promotions would allow them to be calibrated.
 - **LLM layer.** The recorded run hit the Groq free tier's output-token-per-minute limit, so the deterministic fallback text was used for those service-dates. Use a higher tier or a smaller `max_completion_tokens` for full runs.
 - **Next steps.**
-  - Deploy the prototype as a live dashboard (e.g. Streamlit) connected to the pipeline.
+  - Host the app with its backend (with authentication added) so the live link shows real data.
   - Schedule a daily re-forecast.
   - Add dynamic-pricing recommendations for *Capacity Pressure* dates.

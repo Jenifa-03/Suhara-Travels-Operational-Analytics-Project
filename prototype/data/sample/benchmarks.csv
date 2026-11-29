@@ -1,0 +1,4 @@
+Service,Historical_Avg_Demand,Historical_Median_Demand,Historical_Avg_Cancellation,Historical_Avg_Occupancy,Historical_Median_Occupancy,Historical_Avg_Revenue,Historical_Median_Revenue,Historical_Avg_Active_Seats,Historical_Avg_Revenue_Per_Seat,Historical_Demand_Std,Historical_Revenue_Std
+Demo Alpha to Demo Beta,25.93,26.32,5.46,81.24,81.24,10999.45,10999.45,24.51,448.7,4.1,0
+Demo Beta to Demo Alpha,20.42,20.45,5.42,73.98,73.98,9419.55,9419.55,19.32,487.67,4.19,0
+Demo Gamma to Demo Alpha,29.24,29.2,5.58,80.77,80.77,13854.93,13854.93,27.61,501.78,4.66,0

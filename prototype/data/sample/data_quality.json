@@ -1,0 +1,36 @@
+{
+  "source": "SYNTHETIC demo",
+  "bookings": {
+    "rows": 0,
+    "columns": 0,
+    "duplicate_rows": 0,
+    "unique_business_key": true,
+    "business_key": "n/a",
+    "missing_transaction_id_pct": 0,
+    "missing_coach_no": 0,
+    "raw_journey_dates_as_excel_serial": 0,
+    "outside_project_period_after_cleaning": 0
+  },
+  "cancellations": {
+    "rows": 0,
+    "columns": 0,
+    "duplicate_rows": 0,
+    "unique_business_key": true,
+    "business_key": "n/a",
+    "missing_transaction_id_pct": 0,
+    "missing_coach_no": 0,
+    "raw_journey_dates_as_excel_serial": 0,
+    "outside_project_period_after_cleaning": 0
+  },
+  "linkage": {
+    "cancellations_found_in_bookings": 0,
+    "cancellations_not_found": 0,
+    "linkage_rate_pct": 0
+  },
+  "project_period": {
+    "start": "2026-03-01",
+    "end": "2026-08-31"
+  },
+  "service_name_standardisation": [],
+  "status_values": {}
+}

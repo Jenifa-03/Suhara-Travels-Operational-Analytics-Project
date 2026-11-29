@@ -1,0 +1,5 @@
+Service,Bookings,Gross_Fare,Final_Net_Revenue,Cancellation_Revenue,Cancellation_Rate_Revenue,Revenue_per_Booking,Cancelled_Bookings_Cancellation
+Demo Alpha to Demo Beta,1000,900000,800000,5000,5.5,800,55
+Demo Beta to Demo Alpha,1000,900000,800000,5000,5.5,800,55
+Demo Gamma to Demo Alpha,1000,900000,800000,5000,5.5,800,55
+Demo Delta to Demo Alpha,1000,900000,800000,5000,5.5,800,55

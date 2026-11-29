@@ -1,0 +1,5 @@
+Service,Observed_Dates,Expected_Dates,Coverage_Percent,Min_Date,Max_Date,Forecast_Eligible
+Demo Alpha to Demo Beta,180,184,97.8,2026-03-01,2026-08-31,True
+Demo Beta to Demo Alpha,180,184,97.8,2026-03-01,2026-08-31,True
+Demo Gamma to Demo Alpha,180,184,97.8,2026-03-01,2026-08-31,True
+Demo Delta to Demo Alpha,90,184,48.9,2026-03-01,2026-08-31,False
