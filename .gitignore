@@ -1,0 +1,19 @@
+# Raw and row-level data with passenger personal details (kept private)
+Bookings.xlsx
+Cancellations.xlsx
+cleaned_data/
+analysis_ready/Bookings_Analysis_Ready.xlsx
+analysis_ready/Cancellations_Analysis_Ready.xlsx
+outputs/Suhara_High_Coverage_Bookings.xlsx
+outputs/Suhara_Low_Coverage_Bookings.xlsx
+outputs/occupancy/Suhara_Historical_Occupancy_Analysis.xlsx
+outputs/revenue_cancellation/Suhara_Revenue_Cancellation_Analysis.xlsx
+
+# Secrets
+.env
+*.env
+
+# System / Jupyter
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
